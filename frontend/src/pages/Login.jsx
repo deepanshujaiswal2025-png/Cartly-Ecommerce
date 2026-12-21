@@ -21,7 +21,7 @@ export default function Login(){
             const res = await api.post('/auth/login', form);
             console.log(res, "data");
             //save token to local storage
-            localStorage=setItem('token', res.data.token);
+            localStorage.setItem('token', res.data.token);
             setMsg('Login successful');
             //redirect to home page after 1 sec  
             setTimeout(()=>{
@@ -41,7 +41,7 @@ export default function Login(){
                         {msg}
                     </div>
                 )}
-                <form onSubmit={handleChange} className='space-y-4'>
+                <form onSubmit={handleSubmit} className='space-y-4'>
                     <input 
                     name='email' 
                     placeholder='Enter Email' 
