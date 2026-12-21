@@ -1,9 +1,9 @@
-import product from '../models/product.js';
+import Product from '../models/product.js';
 
 //Create new product
 export const createProduct = async (req, res) => {
     try{
-        const product = await product.create(req.body);
+        const product = await Product.create(req.body);
         res.json({
             message: 'Product created successfully',
             product
@@ -19,7 +19,7 @@ export const createProduct = async (req, res) => {
 //Get all products
 export const getProducts = async (req, res) => {
     try{
-        const products = await product.find().sort({createdAt: -1});
+        const products = await Product.find().sort({createdAt: -1});
         res.json(products);
     }catch(er){
         res.status(500).json({
@@ -32,7 +32,7 @@ export const getProducts = async (req, res) => {
 //Update product
 export const updateProduct = async (req, res) => {
     try{
-        const updated = await product.findByIdAndUpdate(
+        const updated = await Product.findByIdAndUpdate(
             req.params.id,
             req.body,
             {new: true}
@@ -52,7 +52,7 @@ export const updateProduct = async (req, res) => {
 //Delete product
 export const deleteProduct = async (req, res) => {
     try{
-        await product.findByIdAndDelete(req.params.id);
+        await Product.findByIdAndDelete(req.params.id);
         res.json({
             message: 'Product deleted successfully'
         });
