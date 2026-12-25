@@ -33,7 +33,7 @@ const router = createBrowserRouter([
     element: <AddProduct/>
   },
   {
-    path: '/admin/products/edit/:id',
+    path: '/admin/products/update/:id',
     element: <EditProduct/>
   }
 ]);

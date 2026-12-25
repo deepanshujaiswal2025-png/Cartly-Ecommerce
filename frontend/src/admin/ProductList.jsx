@@ -8,7 +8,7 @@ export default function ProductList() {
         const res=await api.get('/products');
         setProducts(res.data);
     }
-    const deletedProduct = async()=>{
+    const deletedProduct = async(id)=>{
         try{
             await api.delete(`/products/delete/${id}`);
             alert('Product deleted successfully!');
@@ -38,19 +38,21 @@ export default function ProductList() {
                 </thead>
                 <tbody>
                     {products.map((product)=>(
-                        <tr key={product.id} className='text-center'>
-                            <td className='border border-gray-200 px-4 py-2'>product.title</td>
-                            <td className='border border-gray-200 px-4 py-2'>product.price</td>
-                            <td className='border border-gray-200 px-4 py-2'>product.stock</td>
+                        <tr key={product._id} className='text-center'>
+                            <td className='border border-gray-200 px-4 py-2'>{product.title}</td>
+                            <td className='border border-gray-200 px-4 py-2'>{product.price}</td>
+                            <td className='border border-gray-200 px-4 py-2'>{product.stock}</td>
                             <td className='border border-gray-200 px-4 py-2'>
-                                <Link to={`/admin/products/edit/${product.id}`} className='text-2xl'>
+                                <div className="flex justify-center items-center gap-3">
+                                <Link to={`/admin/products/update/${product._id}`} className='bg-blue-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-600 transition duration-200'>
                                     Edit
                                 </Link>
                                 <button 
-                                onClick={()=>deletedProduct(product.id)}
-                                className='text-red-500 hover:underline'>
+                                onClick={()=>deletedProduct(product._id)}
+                                className='bg-red-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-600 transition duration-200'>
                                     Delete
                                 </button>
+                                </div>
                             </td>
                         </tr>
                     ))}
