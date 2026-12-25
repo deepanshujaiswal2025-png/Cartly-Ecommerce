@@ -2,7 +2,7 @@ import {useState} from "react";
 import api from '../api/axios.js';
 import {useNavigate} from 'react-router';
 
-export default AddProduct() {
+export default function AddProduct() {
     const [form, setForm]= useState({
         title: "",
         description: "",
